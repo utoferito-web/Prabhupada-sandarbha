@@ -19,6 +19,40 @@ window.PS_COURSE = {
       dateTime: "2026-12-11",
       durationLabel: "≈ 15 минут",
       passScore: 75,
+      videos: [
+        {
+          label: "Лекция 01",
+          title: "Прамана. Законы духовной жизни",
+          youtubeId: "zkBah0hIMtU"
+        },
+        {
+          label: "После лекции",
+          title: "Ответы на вопросы по первой лекции",
+          youtubeId: "qck11-pLC44"
+        }
+      ],
+      presentation: {
+        label: "Презентация к лекции",
+        title: "Прамана. Законы духовной жизни",
+        pdfUrl: "assets/presentation/lecture-01-presentation.pdf",
+        slides: [
+          "assets/slides/lecture-01/slide-01.webp",
+          "assets/slides/lecture-01/slide-02.webp",
+          "assets/slides/lecture-01/slide-03.webp",
+          "assets/slides/lecture-01/slide-04.webp",
+          "assets/slides/lecture-01/slide-05.webp",
+          "assets/slides/lecture-01/slide-06.webp",
+          "assets/slides/lecture-01/slide-07.webp",
+          "assets/slides/lecture-01/slide-08.webp",
+          "assets/slides/lecture-01/slide-09.webp",
+          "assets/slides/lecture-01/slide-10.webp",
+          "assets/slides/lecture-01/slide-11.webp",
+          "assets/slides/lecture-01/slide-12.webp",
+          "assets/slides/lecture-01/slide-13.webp",
+          "assets/slides/lecture-01/slide-14.webp",
+          "assets/slides/lecture-01/slide-15.webp"
+        ]
+      },
 
       sutras: [
         {

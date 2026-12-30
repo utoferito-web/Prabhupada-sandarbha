@@ -229,6 +229,8 @@
   function renderHome() {
     const store = loadStore();
     const heroMeta = document.getElementById("hero-meta");
+    const videoHost = document.getElementById("lecture-videos");
+    const presentationHost = document.getElementById("lecture-presentations");
     const lectureList = document.getElementById("lecture-list");
     const upcomingList = document.getElementById("upcoming-list");
     const progressLabel = document.getElementById("course-progress-label");
@@ -264,6 +266,36 @@
       }
     }
 
+    if (videoHost) {
+      const videoItems = lectures.reduce(function (items, lecture) {
+        (lecture.videos || []).forEach(function (video) {
+          if (video && /^[A-Za-z0-9_-]{11}$/.test(video.youtubeId || "")) {
+            items.push({ lecture: lecture, video: video });
+          }
+        });
+        return items;
+      }, []);
+
+      videoHost.innerHTML = videoItems.map(function (item) {
+        return videoCard(item.lecture, item.video);
+      }).join("");
+      videoHost.hidden = videoItems.length === 0;
+    }
+
+    if (presentationHost) {
+      const presentationItems = lectures.filter(function (lecture) {
+        return lecture.presentation &&
+          Array.isArray(lecture.presentation.slides) &&
+          lecture.presentation.slides.length;
+      });
+
+      presentationHost.innerHTML = presentationItems.map(function (lecture) {
+        return presentationBlock(lecture, lecture.presentation);
+      }).join("");
+      presentationHost.hidden = presentationItems.length === 0;
+      bindSlideViewers();
+    }
+
     if (upcomingList) {
       upcomingList.innerHTML = upcoming.map(function (item) {
         return (
@@ -296,6 +328,132 @@
       progressElement.setAttribute("aria-valuetext", "Пройдено " + completed + " из " + total);
     }
     if (progressBar) progressBar.style.width = completion + "%";
+  }
+
+  function presentationBlock(lecture, presentation) {
+    const slides = presentation.slides;
+    const total = slides.length;
+    const title = presentation.title || lecture.title;
+    const label = presentation.label || "Презентация к лекции";
+    const pdfUrl = presentation.pdfUrl || "";
+    const pdfAction = pdfUrl
+      ? '<a class="btn btn--ghost presentation__pdf" href="' + esc(pdfUrl) + '" target="_blank" rel="noopener noreferrer">' +
+          'Открыть PDF <span aria-hidden="true">↗</span>' +
+        "</a>"
+      : "";
+
+    const thumbs = slides.map(function (src, index) {
+      return (
+        '<button class="slide-thumb" type="button" data-slide-thumb="' + index + '" aria-label="Слайд ' + (index + 1) + '"' +
+          (index === 0 ? ' aria-current="true"' : "") + ">" +
+          '<img src="' + esc(src) + '" width="1344" height="756" alt="" loading="lazy">' +
+          '<span class="slide-thumb__num" aria-hidden="true">' + (index + 1) + "</span>" +
+        "</button>"
+      );
+    }).join("");
+
+    return (
+      '<article class="presentation" id="presentation-' + esc(lecture.id) + '" aria-labelledby="presentation-' + esc(lecture.id) + '-title">' +
+        '<div class="presentation__head">' +
+          "<div>" +
+            '<p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span> ' + esc(label) + "</p>" +
+            '<h3 class="presentation__title" id="presentation-' + esc(lecture.id) + '-title">' + esc(title) + "</h3>" +
+          "</div>" +
+          pdfAction +
+        "</div>" +
+        '<div class="slide-viewer" data-slide-viewer data-title="' + esc(title) + '" tabindex="0" role="region" aria-label="Слайды презентации «' + esc(title) + '»">' +
+          '<div class="presentation__body">' +
+            '<div class="slide-stage">' +
+              '<img class="slide-stage__image" data-slide-image src="' + esc(slides[0]) + '" width="1344" height="756" alt="Слайд 1 из ' + total + " презентации «" + esc(title) + '»">' +
+            "</div>" +
+            '<div class="slide-side">' +
+              '<div class="slide-toolbar">' +
+                '<button class="slide-button" type="button" data-slide-prev aria-label="Предыдущий слайд" disabled>' +
+                  '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M11.5 5.5L7 10l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+                "</button>" +
+                '<p class="slide-counter" aria-live="polite" aria-atomic="true"><strong data-slide-current>1</strong><span> / ' + total + "</span></p>" +
+                '<button class="slide-button" type="button" data-slide-next aria-label="Следующий слайд"' + (total > 1 ? "" : " disabled") + ">" +
+                  '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M8.5 5.5L13 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+                "</button>" +
+              "</div>" +
+              '<div class="slide-thumbs" role="group" aria-label="Выбор слайда">' + thumbs + "</div>" +
+              '<p class="slide-hint">Стрелки ← → переключают слайды</p>' +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function bindSlideViewers() {
+    document.querySelectorAll("[data-slide-viewer]").forEach(function (viewer) {
+      const image = viewer.querySelector("[data-slide-image]");
+      const current = viewer.querySelector("[data-slide-current]");
+      const prev = viewer.querySelector("[data-slide-prev]");
+      const next = viewer.querySelector("[data-slide-next]");
+      const thumbs = Array.prototype.slice.call(viewer.querySelectorAll("[data-slide-thumb]"));
+      const slides = thumbs.map(function (thumb) {
+        return thumb.querySelector("img").getAttribute("src");
+      });
+      const title = viewer.getAttribute("data-title") || "";
+      const total = slides.length;
+      if (!image || !current || !prev || !next || !total) return;
+
+      let index = 0;
+      function show(nextIndex) {
+        index = Math.max(0, Math.min(total - 1, nextIndex));
+        image.src = slides[index];
+        image.alt = "Слайд " + (index + 1) + " из " + total + " презентации «" + title + "»";
+        current.textContent = String(index + 1);
+        prev.disabled = index === 0;
+        next.disabled = index === total - 1;
+        thumbs.forEach(function (thumb, thumbIndex) {
+          if (thumbIndex === index) thumb.setAttribute("aria-current", "true");
+          else thumb.removeAttribute("aria-current");
+        });
+      }
+
+      prev.addEventListener("click", function () {
+        show(index - 1);
+      });
+      next.addEventListener("click", function () {
+        show(index + 1);
+      });
+      thumbs.forEach(function (thumb, thumbIndex) {
+        thumb.addEventListener("click", function () {
+          show(thumbIndex);
+        });
+      });
+      viewer.addEventListener("keydown", function (event) {
+        if ((event.key === "ArrowLeft" || event.key === "ArrowRight") && !event.altKey && !event.ctrlKey && !event.metaKey) {
+          event.preventDefault();
+          show(index + (event.key === "ArrowRight" ? 1 : -1));
+        }
+      });
+
+      show(0);
+    });
+  }
+
+  function videoCard(lecture, video) {
+    const title = video.title || lecture.title;
+    const label = video.label || ("Занятие " + lecture.number);
+    const embedUrl = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(video.youtubeId) + "?rel=0";
+    const iframeTitle = "Видео: " + title + " — " + lecture.title;
+
+    return (
+      '<article class="video-card">' +
+        '<div class="video-card__head">' +
+          '<span class="video-card__label">' + esc(label) + "</span>" +
+          '<h3 class="video-card__title">' + esc(title) + "</h3>" +
+        "</div>" +
+        '<div class="video-frame">' +
+          '<iframe src="' + embedUrl + '" title="' + esc(iframeTitle) + '" loading="lazy" ' +
+            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+            'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
+        "</div>" +
+      "</article>"
+    );
   }
 
   function lectureCard(lecture, store) {
