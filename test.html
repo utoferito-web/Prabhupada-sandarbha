@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тест · Прабхупада-сандарбха</title>
+  <meta name="description" content="Тест по лекции «Прамана. Законы духовной жизни»: вопросы с проверкой ответов и пояснениями.">
+  <meta name="theme-color" content="#f4eddf">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="test">
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="index.html" aria-label="Прабхупада-сандарбха — на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" focusable="false">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.1"/>
+            <circle cx="20" cy="20" r="4.7" fill="currentColor"/>
+            <path d="M20 2v9M20 29v9M2 20h9M29 20h9M7.3 7.3l6.4 6.4M26.3 26.3l6.4 6.4M32.7 7.3l-6.4 6.4M13.7 26.3l-6.4 6.4" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Прабхупада-сандарбха</span>
+          <span class="brand__sub">учебный курс</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="index.html#method">Метод</a>
+        <a href="index.html#lectures">Занятия</a>
+        <a class="site-nav__test" href="test.html" aria-current="page">Тест <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="test-main">
+    <div class="shell">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Курс</a>
+        <span aria-hidden="true">/</span>
+        <span id="crumb-lecture">Занятие</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Тест</span>
+      </nav>
+
+      <section class="view" id="view-error" hidden aria-labelledby="error-title">
+        <div class="empty-state">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span> Занятие не найдено</p>
+          <h1 id="error-title">Такой лекции в курсе пока нет</h1>
+          <p>Возможно, ссылка устарела или в адресе опечатка. Вернитесь к списку занятий и выберите доступный тест.</p>
+          <a class="btn btn--primary" href="index.html#lectures">К занятиям</a>
+        </div>
+      </section>
+
+      <section class="view" id="view-start" hidden>
+        <div id="start-content"></div>
+        <section class="summary" id="summary" aria-labelledby="summary-title"></section>
+      </section>
+
+      <section class="view" id="view-quiz" hidden aria-label="Прохождение теста"></section>
+      <section class="view" id="view-result" hidden aria-label="Результат теста"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell site-footer__inner">
+      <a class="brand brand--footer" href="index.html" aria-label="Прабхупада-сандарбха — на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" focusable="false">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.1"/>
+            <circle cx="20" cy="20" r="4.7" fill="currentColor"/>
+            <path d="M20 2v9M20 29v9M2 20h9M29 20h9M7.3 7.3l6.4 6.4M26.3 26.3l6.4 6.4M32.7 7.3l-6.4 6.4M13.7 26.3l-6.4 6.4" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Прабхупада-сандарбха</span>
+          <span class="brand__sub">учебный курс</span>
+        </span>
+      </a>
+      <p class="site-footer__note">Результаты и незавершённые попытки сохраняются только в вашем браузере. <a href="https://github.com/utoferito-web/Prabhupada-sandarbha" target="_blank" rel="noopener noreferrer">Исходный код на GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">Для прохождения теста включите JavaScript в браузере.</div>
+  </noscript>
+
+  <script src="data/course.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

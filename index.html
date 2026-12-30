@@ -3,9 +3,179 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prabhupada-sandarbha</title>
+  <title>Прабхупада-сандарбха — учебный курс</title>
+  <meta name="description" content="Учебный курс «Прабхупада-сандарбха»: системное изучение наставлений Шрилы Прабхупады, конспекты лекций и тесты с пояснениями.">
+  <meta name="theme-color" content="#f4eddf">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-  <h1>Привет, GitHub Pages!</h1>
+<body data-page="home">
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="index.html" aria-label="Прабхупада-сандарбха — на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" focusable="false">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.1"/>
+            <circle cx="20" cy="20" r="4.7" fill="currentColor"/>
+            <path d="M20 2v9M20 29v9M2 20h9M29 20h9M7.3 7.3l6.4 6.4M26.3 26.3l6.4 6.4M32.7 7.3l-6.4 6.4M13.7 26.3l-6.4 6.4" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Прабхупада-сандарбха</span>
+          <span class="brand__sub">учебный курс</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="index.html#method">Метод</a>
+        <a href="index.html#lectures">Занятия</a>
+        <a class="site-nav__test" href="test.html?lecture=01">Тест <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span> Учебный курс</p>
+          <h1 class="hero__title" id="hero-title">
+            <span>Прабхупада-</span>
+            <span><em>сандарбха</em></span>
+          </h1>
+          <p class="hero__lede">Учиться читать наследие Шрилы Прабхупады системно: от главного вопроса — к его наставлениям, от понимания — к практике.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#lectures">
+              Перейти к занятиям
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="link-arrow" href="#method">Как устроен курс <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero__meta" id="hero-meta" aria-label="Содержание курса"></div>
+        </div>
+
+        <div class="hero__art" aria-hidden="true">
+          <div class="emblem">
+            <svg class="emblem__svg" viewBox="0 0 420 420" fill="none" focusable="false">
+              <circle cx="210" cy="210" r="205" fill="#e5d6bc"/>
+              <circle cx="210" cy="210" r="195" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+              <circle cx="210" cy="210" r="185" stroke="currentColor" stroke-width="1.6" stroke-dasharray="1 10" stroke-linecap="round" opacity=".45"/>
+              <g stroke="currentColor" stroke-width="1.15" opacity=".55">
+                <path d="M210 34v34M210 352v34M34 210h34M352 210h34"/>
+                <path d="M85.5 85.5l24 24M310.5 310.5l24 24M334.5 85.5l-24 24M109.5 310.5l-24 24"/>
+              </g>
+              <g transform="translate(210 210)" stroke="currentColor" stroke-width="1.15" opacity=".62">
+                <path d="M0-176C46-133 46-78 0-38C-46-78-46-133 0-176Z"/>
+                <path d="M0-176C46-133 46-78 0-38C-46-78-46-133 0-176Z" transform="rotate(45)"/>
+                <path d="M0-176C46-133 46-78 0-38C-46-78-46-133 0-176Z" transform="rotate(90)"/>
+                <path d="M0-176C46-133 46-78 0-38C-46-78-46-133 0-176Z" transform="rotate(135)"/>
+                <path d="M0-176C46-133 46-78 0-38C-46-78-46-133 0-176Z" transform="rotate(180)"/>
+                <path d="M0-176C46-133 46-78 0-38C-46-78-46-133 0-176Z" transform="rotate(225)"/>
+                <path d="M0-176C46-133 46-78 0-38C-46-78-46-133 0-176Z" transform="rotate(270)"/>
+                <path d="M0-176C46-133 46-78 0-38C-46-78-46-133 0-176Z" transform="rotate(315)"/>
+              </g>
+              <g fill="#b86635">
+                <circle cx="210" cy="34" r="5"/>
+                <circle cx="334.5" cy="85.5" r="5"/>
+                <circle cx="386" cy="210" r="5"/>
+                <circle cx="334.5" cy="334.5" r="5"/>
+                <circle cx="210" cy="386" r="5"/>
+                <circle cx="85.5" cy="334.5" r="5"/>
+                <circle cx="34" cy="210" r="5"/>
+                <circle cx="85.5" cy="85.5" r="5"/>
+              </g>
+              <circle cx="210" cy="210" r="72" fill="#1e473c"/>
+              <circle cx="210" cy="210" r="61" stroke="#d7a64c" stroke-width="1" opacity=".7"/>
+            </svg>
+            <div class="emblem__center"><strong>8</strong><span>сутр</span></div>
+          </div>
+          <p class="emblem-caption">Восемь сутр · один метод</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span> Метод</p>
+            <h2 id="method-title">От главного вопроса<br><em>к живому пониманию</em></h2>
+          </div>
+          <p class="section-heading__text">Курс учит не собирать готовые ответы, а работать с ними: выделять суть таттвы, сверять её с наставлениями Шрилы Прабхупады и проверять, изменилось ли наше понимание и практика.</p>
+        </div>
+
+        <ol class="method-grid">
+          <li class="method-step">
+            <span class="method-step__num">01</span>
+            <h3>Сформулировать сутру</h3>
+            <p>Определить главное в понимании таттвы и записать это как краткое утверждение, которое задаёт направление всему изучению.</p>
+          </li>
+          <li class="method-step">
+            <span class="method-step__num">02</span>
+            <h3>Сверить с Прабхупадой</h3>
+            <p>Найти, как Шрила Прабхупада раскрывает эту тему в книгах, лекциях и письмах, и собрать свои цитаты — не одну, а достаточно для ясного понимания.</p>
+          </li>
+          <li class="method-step">
+            <span class="method-step__num">03</span>
+            <h3>Проверить понимание</h3>
+            <p>Ответить на вопросы, разобрать ошибки и вернуться к конспекту, пока материал не станет живым и применимым.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--tinted" id="lectures" aria-labelledby="lectures-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span> Занятия</p>
+            <h2 id="lectures-title">Начните с <em>первого занятия</em></h2>
+          </div>
+          <p class="section-heading__text">Каждое занятие — это сутры, конспект и тест с пояснениями. Материалы следующих лекций будут появляться здесь по мере публикации.</p>
+        </div>
+
+        <div class="course-progress">
+          <div class="course-progress__text">
+            <span>Ваш прогресс</span>
+            <strong id="course-progress-label">Пройдено 0 из 1 занятия</strong>
+          </div>
+          <div class="progress" id="course-progress" role="progressbar" aria-label="Пройдено занятий" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+            <span id="course-progress-bar"></span>
+          </div>
+        </div>
+
+        <div id="lecture-list" class="lecture-list"></div>
+        <div id="upcoming-list" class="upcoming-list"></div>
+        <p class="section-note">Результаты и незавершённые попытки сохраняются только в вашем браузере. Регистрация не нужна.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell site-footer__inner">
+      <a class="brand brand--footer" href="index.html" aria-label="Прабхупада-сандарбха — на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" focusable="false">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.1"/>
+            <circle cx="20" cy="20" r="4.7" fill="currentColor"/>
+            <path d="M20 2v9M20 29v9M2 20h9M29 20h9M7.3 7.3l6.4 6.4M26.3 26.3l6.4 6.4M32.7 7.3l-6.4 6.4M13.7 26.3l-6.4 6.4" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Прабхупада-сандарбха</span>
+          <span class="brand__sub">учебный курс</span>
+        </span>
+      </a>
+      <p class="site-footer__note">Учебный проект по материалам лекций курса. <a href="https://github.com/utoferito-web/Prabhupada-sandarbha" target="_blank" rel="noopener noreferrer">Исходный код на GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">Для показа списка занятий и прохождения теста включите JavaScript в браузере.</div>
+  </noscript>
+
+  <script src="data/course.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>
