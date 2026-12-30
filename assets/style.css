@@ -591,6 +591,26 @@ h3 {
   border-block: 1px solid var(--line);
 }
 
+.section--opening-founder {
+  padding-top: clamp(2.4rem, 4.4vw, 3.8rem);
+  padding-bottom: clamp(2.5rem, 4.2vw, 3.9rem);
+}
+
+.section--opening-lecturers {
+  padding-top: clamp(2.8rem, 4.8vw, 4.2rem);
+  padding-bottom: clamp(3rem, 5.2vw, 4.6rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.section--opening-lecturers .section-heading {
+  margin-bottom: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.hero--program {
+  padding-top: clamp(2.5rem, 4.8vw, 4.1rem);
+  padding-bottom: clamp(3.4rem, 6vw, 5.2rem);
+}
+
 .section-heading {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.65fr);
@@ -643,7 +663,7 @@ h3 {
 }
 
 .inspiration__portrait {
-  width: min(100%, 340px);
+  width: min(100%, 300px);
   margin: 0;
   justify-self: center;
 }
@@ -3048,27 +3068,69 @@ h3 {
     font-size: 1.05rem;
   }
 
+}
+
+@media (max-width: 480px) {
+  .lecturer-grid {
+    gap: 0.9rem;
+  }
+
   .lecturer-card {
-    grid-template-columns: 1fr;
-    border-radius: 22px;
+    grid-template-columns: 104px minmax(0, 1fr);
+    border-radius: 20px;
   }
 
   .lecturer-card__photo {
     min-height: 0;
-    aspect-ratio: 4 / 3;
   }
 
-  .lecturer-card__photo img {
-    object-position: center 22%;
+  .lecturer-card:first-child .lecturer-card__photo img {
+    object-position: 60% 22%;
+  }
+
+  .lecturer-card:last-child .lecturer-card__photo img {
+    object-position: 18% 22%;
   }
 
   .lecturer-card__body {
-    gap: 0.6rem;
-    padding: 1.3rem 1.2rem 1.35rem;
+    gap: 0.5rem;
+    padding: 1rem 0.95rem 1.05rem;
+  }
+
+  .lecturer-card__role {
+    font-size: 0.58rem;
+    line-height: 1.45;
+    letter-spacing: 0.085em;
   }
 
   .lecturer-card__body h3 {
-    font-size: 1.72rem;
+    font-size: 1.32rem;
+    line-height: 1.05;
+  }
+
+  .lecturer-card__body > p:not(.lecturer-card__role):not(.lecturer-card__credit) {
+    font-size: 0.81rem;
+    line-height: 1.55;
+  }
+
+  .lecturer-card__credit {
+    padding-top: 0.65rem;
+    font-size: 0.6rem;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 350px) {
+  .lecturer-card {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .lecturer-card__body {
+    padding: 0.85rem 0.8rem 0.9rem;
+  }
+
+  .lecturer-card__body h3 {
+    font-size: 1.2rem;
   }
 }
 
