@@ -4,7 +4,7 @@
   const course = window.PS_COURSE || { lectures: [] };
   const lectures = Array.isArray(course.lectures) ? course.lectures : [];
   const upcoming = Array.isArray(course.upcoming) ? course.upcoming : [];
-  const STORAGE_KEY = "ps-course-v1";
+  const STORAGE_KEY = "ps-course-v2";
   const LETTERS = ["А", "Б", "В", "Г", "Д", "Е", "Ж", "З"];
   const REDUCED_MOTION =
     typeof window.matchMedia === "function" &&
